@@ -14,6 +14,7 @@
     "npm:@lwlee2608/pi-subagent",
     "npm:@lwlee2608/pi-notify",
     "npm:@lwlee2608/pi-browser",
+    "npm:@lwlee2608/pi-output-style",
     "npm:pi-web-search@1.7.0"
   ]
 }
