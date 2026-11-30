@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.6.0",
   "defaultProvider": "velocirouter",
-  "defaultModel": "gpt-6-astra",
+  "defaultModel": "gpt-6.2-astra-fast",
   "defaultThinkingLevel": "high",
   "theme": "dark",
   "packages": [
@@ -15,6 +15,6 @@
     "npm:@lwlee2608/pi-notify",
     "npm:@lwlee2608/pi-browser",
     "npm:@lwlee2608/pi-output-style",
-    "npm:pi-web-search@1.7.0"
+    "npm:@lwlee2608/pi-web"
   ]
 }
