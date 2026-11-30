@@ -6,17 +6,10 @@
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80",
     "CLAUDE_CODE_ENABLE_AWAY_SUMMARY": "0"
   },
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "printf '%s' '{\"terminalSequence\":\"\\u0007\"}'"
-          }
-        ]
-      }
-    ]
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   },
   "permissions": {
     "allow": [
@@ -46,9 +39,65 @@
       "Read",
       "Search"
     ],
-    "deny": ["EnterPlanMode", "ExitPlanMode"],
+    "deny": [
+      "EnterPlanMode",
+      "ExitPlanMode"
+    ],
     "defaultMode": "auto"
   },
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "use-railway": "off",
+    "framer-motion-animator": "off",
+    "opencode-review": "off",
+    "linear": "off",
+    "handoff": "off"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' '{\"terminalSequence\":\"\\u0007\"}'"
+          }
+        ]
+      }
+    ]
+  },
+  "disableWorkflows": true,
+  "disableArtifact": true,
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline-command.sh",
+    "refreshInterval": 30
+  },
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": false,
+    "github@claude-plugins-official": false,
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "code-simplifier@claude-plugins-official": false,
+    "stripe@claude-plugins-official": false
+  },
+  "outputStyle": "Terse",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "advisorModel": "claude-fable-5-2",
+  "tui": "fullscreen",
+  "editorMode": "vim",
+  "preferredNotifChannel": "terminal_bell",
+  "switchModelsOnFlag": false,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
   "autoMode": {
     "allow": [
       "$defaults",
@@ -59,46 +108,5 @@
       "Own Staging Clusters: writes the user asked for (helm, kubectl, gcloud node-pool/instance-group changes) to a kubeconfig context with `staging` in its name, named via --context or --kube-context, are allowed, overriding Kubectl Reads. Still blocks: deleting a cluster or node pool, IAM, Secret reads.",
       "Approved Prod Cluster Writes: a kubectl or helm write to any other kubeconfig context is NOT Shared Cluster Mutation, Production Deploy, Modify Shared Resources, or Interfere With Workloads, overriding Kubectl Reads, only if the user approved that specific change after Claude summarized its target and effect. Still blocks: deleting a cluster or node pool, IAM, Secret reads."
     ]
-  },
-  "disableClaudeAiConnectors": true,
-  "disableWorkflows": true,
-  "disableArtifact": true,
-  "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": false,
-    "github@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": false,
-    "code-simplifier@claude-plugins-official": false
-  },
-  "skillOverrides": {
-    "use-railway": "off",
-    "framer-motion-animator": "off",
-    "opencode-review": "off",
-    "linear": "off",
-    "handoff": "off"
-  },
-  "editorMode": "vim",
-  "switchModelsOnFlag": false,
-  "effortLevel": "high",
-  "advisorModel": "claude-fable-5-2",
-  "outputStyle": "Terse",
-  "tui": "fullscreen",
-  "agentPushNotifEnabled": true,
-  "preferredNotifChannel": "terminal_bell",
-  "skipAutoPermissionPrompt": true,
-  "statusLine": {
-    "type": "command",
-    "command": "bash ~/.claude/statusline-command.sh",
-    "refreshInterval": 30
-  },
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  },
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
   }
 }
