@@ -2,7 +2,7 @@
   "env": {
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "700000",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "750000",
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80",
     "CLAUDE_CODE_ENABLE_AWAY_SUMMARY": "0"
   },
@@ -39,10 +39,7 @@
       "Read",
       "Search"
     ],
-    "deny": [
-      "EnterPlanMode",
-      "ExitPlanMode"
-    ],
+    "deny": ["EnterPlanMode", "ExitPlanMode"],
     "defaultMode": "auto"
   },
   "model": "opus",
