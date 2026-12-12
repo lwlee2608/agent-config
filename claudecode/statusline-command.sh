@@ -59,7 +59,7 @@ fmt_t() {
 c() { printf '\033[0m\033[%sm%s\033[0m\033[2m' "$1" "$2"; }
 
 line="$(c '38;5;180' "$model")"
-[ -n "$name" ] && line="$(c '1;38;5;117' "$name") • $line"
+[ -n "$name" ] && line="$(c '1;38;5;250' "$name") • $line"
 [ -n "$effort" ] && line="$line $(c '38;5;255' "[$effort]")"
 head="$line"
 line=""
@@ -112,15 +112,15 @@ if [ -n "$total_cost" ]; then
 fi
 
 if [ -n "$elapsed" ] && [ "$elapsed" != "-" ] 2>/dev/null; then
-  line="$line • $(fmt_d "$elapsed")"
+  line="$line • 󰔟 $(fmt_d "$elapsed")"
 fi
 
 if [ -n "$last_call" ] && [ "$last_call" != "-" ]; then
   left=$(( last_call + ttl - $(date +%s) ))
   if [ "$left" -gt 0 ]; then
-    line="$line • cache $(fmt_d "$left")"
+    line="$line • 󰈸 $(fmt_d "$left")"
   else
-    line="$line • "$'\033[0m\033[38;5;167m'"cache cold"$'\033[0m\033[2m'
+    line="$line • "$'\033[0m\033[38;5;167m'"󰜗 cold"$'\033[0m\033[2m'
   fi
 fi
 
