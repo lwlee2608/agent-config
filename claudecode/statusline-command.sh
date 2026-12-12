@@ -35,6 +35,8 @@ if [ -f "$transcript" ]; then
        (if .c then (.c[0:19] + "Z" | fromdateiso8601) else "-" end),
        .ttl]
     | @tsv' "$transcript" 2>/dev/null)
+  name=$(grep -o '"customTitle":"[^"]*"' "$transcript" | tail -1 | cut -d'"' -f4)
+  [ -z "$name" ] && name=$(grep -o '"aiTitle":"[^"]*"' "$transcript" | tail -1 | cut -d'"' -f4)
 fi
 
 fmt_k() {
@@ -54,8 +56,13 @@ fmt_t() {
   awk -v n="$1" 'BEGIN { if (n < 1000) printf "%d", n; else printf "%.1fk", n / 1000 }'
 }
 
-line="$model"
+c() { printf '\033[0m\033[%sm%s\033[0m\033[2m' "$1" "$2"; }
+
+line="$(c '38;5;180' "$model")"
+[ -n "$name" ] && line="$(c '1;38;5;117' "$name") • $line"
 [ -n "$effort" ] && line="$line [$effort]"
+head="$line"
+line=""
 
 window="${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-$max_tokens}"
 
@@ -93,7 +100,7 @@ if [ -n "$total_cost" ]; then
     hit=$(awk -v r="$cached" -v u="$uncached" 'BEGIN { printf "%d", (r * 100 / (r + u)) + 0.5 }')
     cost_str="$cost_str (${hit}% cached, $(fmt_t "$uncached") new)"
   fi
-  line="$line • $cost_str"
+  line="$line • $(c '38;5;114' "$cost_str")"
 fi
 
 if [ -n "$elapsed" ] && [ "$elapsed" != "-" ] 2>/dev/null; then
@@ -119,4 +126,7 @@ fi
 #   line="$line  •  $rate_str"
 # fi
 
-printf "\033[2m%s\033[0m" "$line"
+line="${line#  }"
+line="${line# • }"
+printf "\033[2m%s\033[0m" "$head"
+[ -n "$line" ] && printf "\n\033[2m%s\033[0m" "$line"
