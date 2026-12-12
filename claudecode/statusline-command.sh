@@ -118,9 +118,9 @@ fi
 if [ -n "$last_call" ] && [ "$last_call" != "-" ]; then
   left=$(( last_call + ttl - $(date +%s) ))
   if [ "$left" -gt 0 ]; then
-    line="$line • 󰈸 $(fmt_d "$left")"
+    line="$line • $(c '38;5;208' "󰈸") $(fmt_d "$left")"
   else
-    line="$line • "$'\033[0m\033[38;5;167m'"󰜗 cold"$'\033[0m\033[2m'
+    line="$line • $(c '38;5;51' "󰜗 cold")"
   fi
 fi
 
