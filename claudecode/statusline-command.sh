@@ -60,7 +60,7 @@ c() { printf '\033[0m\033[%sm%s\033[0m\033[2m' "$1" "$2"; }
 
 line="$(c '38;5;180' "$model")"
 [ -n "$name" ] && line="$(c '1;38;5;117' "$name") • $line"
-[ -n "$effort" ] && line="$line [$effort]"
+[ -n "$effort" ] && line="$line $(c '38;5;255' "[$effort]")"
 head="$line"
 line=""
 
@@ -78,19 +78,27 @@ if [ -n "$used_int" ]; then
   [ "$filled" -gt "$width" ] && filled=$width
   empty=$(( width - filled ))
 
+  ctx='38;5;252'
+  if [ -n "$current_tokens" ]; then
+    if [ "$current_tokens" -lt 200000 ]; then ctx='38;5;114'
+    elif [ "$current_tokens" -le 500000 ]; then ctx='38;5;221'
+    else ctx='38;5;167'
+    fi
+  fi
+
   esc=$'\033'
-  bar="${esc}[0m${esc}[38;5;252m"
+  bar="${esc}[0m${esc}[${ctx}m"
   for ((i = 0; i < filled; i++)); do bar+="━"; done
   bar+="${esc}[38;5;238m"
   for ((i = 0; i < empty; i++)); do bar+="━"; done
   bar+="${esc}[0m${esc}[2m"
 
-  line="$line  [$bar] ${used_int}%"
+  line="$line  [$bar] $(c "$ctx" "${used_int}%")"
 
   if [ -n "$current_tokens" ] && [ -n "$window" ]; then
     cur_k=$(fmt_k "$current_tokens")
     win_k=$(fmt_k "$window")
-    line="$line  ${cur_k} / ${win_k} tokens"
+    line="$line  $(c "$ctx" "${cur_k} / ${win_k}") tokens"
   fi
 fi
 
@@ -100,7 +108,7 @@ if [ -n "$total_cost" ]; then
     hit=$(awk -v r="$cached" -v u="$uncached" 'BEGIN { printf "%d", (r * 100 / (r + u)) + 0.5 }')
     cost_str="$cost_str (${hit}% cached, $(fmt_t "$uncached") new)"
   fi
-  line="$line • $(c '38;5;114' "$cost_str")"
+  head="$head • $cost_str"
 fi
 
 if [ -n "$elapsed" ] && [ "$elapsed" != "-" ] 2>/dev/null; then
