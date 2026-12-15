@@ -37,9 +37,14 @@
       "Bash(gh pr merge *)",
       "WebFetch",
       "Read",
-      "Search"
+      "Search",
+      "Bash(git push)",
+      "Bash(git push *)"
     ],
-    "deny": ["EnterPlanMode", "ExitPlanMode"],
+    "deny": [
+      "EnterPlanMode",
+      "ExitPlanMode"
+    ],
     "defaultMode": "auto"
   },
   "model": "opus",
@@ -76,7 +81,19 @@
     "github@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
     "code-simplifier@claude-plugins-official": false,
-    "stripe@claude-plugins-official": false
+    "stripe@claude-plugins-official": false,
+    "discord-mcp@lwlee2608": true,
+    "telegram-mcp@lwlee2608": true,
+    "whatsapp-mcp@lwlee2608": true
+  },
+  "extraKnownMarketplaces": {
+    "lwlee2608": {
+      "source": {
+        "source": "github",
+        "repo": "lwlee2608/claude-plugins"
+      },
+      "autoUpdate": true
+    }
   },
   "outputStyle": "Terse",
   "effortLevel": "high",
