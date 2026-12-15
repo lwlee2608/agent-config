@@ -15,6 +15,7 @@
 4. **Clean Boundaries**: Clear separation between layers (API, Service, Domain)
 5. **Code is Liability**: Keep code as simple and short as possible
 6. **Comment Sparingly**: Only comment when doing something weird
+7. **Think Long Term**: Favor correctness and maintainability over quick fixes
 
 ## Git Conventions
 
