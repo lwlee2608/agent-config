@@ -90,7 +90,7 @@
     "lwlee2608": {
       "source": {
         "source": "github",
-        "repo": "lwlee2608/claude-plugins"
+        "repo": "lwlee2608/agent-plugins"
       },
       "autoUpdate": true
     }
@@ -105,7 +105,6 @@
       "effortLevel": "high"
     }
   },
-  "advisorModel": "claude-fable-5-2",
   "tui": "fullscreen",
   "editorMode": "vim",
   "preferredNotifChannel": "terminal_bell",
