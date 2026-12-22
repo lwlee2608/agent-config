@@ -54,7 +54,8 @@
     "framer-motion-animator": "off",
     "opencode-review": "off",
     "linear": "off",
-    "handoff": "off"
+    "handoff": "off",
+    "anthropic-skills:iphone-widget-builder": "off"
   },
   "hooks": {
     "Stop": [
@@ -102,6 +103,9 @@
       "effortLevel": "high"
     },
     "claude-fable-5-2": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   },
