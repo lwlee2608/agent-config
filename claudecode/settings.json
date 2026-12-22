@@ -51,7 +51,10 @@
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "handoff": "off",
-    "anthropic-skills:iphone-widget-builder": "off"
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off"
   },
   "hooks": {
     "Stop": [
