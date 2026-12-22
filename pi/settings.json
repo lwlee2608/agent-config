@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "1.10.0",
   "defaultProvider": "velocirouter",
-  "defaultModel": "gpt-6.3-astra",
+  "defaultModel": "gpt-6.3-astra-fast",
   "defaultThinkingLevel": "high",
   "theme": "dark",
   "packages": [
@@ -16,6 +16,7 @@
     "npm:@lwlee2608/pi-output-style",
     "npm:@lwlee2608/pi-web",
     "npm:@lwlee2608/pi-browser",
-    "git:github.com/lwlee2608/agent-plugins"
+    "git:github.com/lwlee2608/agent-plugins",
+    "npm:@lwlee2608/pi-inky"
   ]
 }
