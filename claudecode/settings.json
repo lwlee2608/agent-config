@@ -50,10 +50,6 @@
   "model": "opus",
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
-    "use-railway": "off",
-    "framer-motion-animator": "off",
-    "opencode-review": "off",
-    "linear": "off",
     "handoff": "off",
     "anthropic-skills:iphone-widget-builder": "off"
   },
