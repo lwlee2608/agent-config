@@ -19,4 +19,4 @@
 1. **Commit messages**: Descriptive yet concise, no multi-paragraph commits.
 2. **Prefer merge commits**: Use a normal merge commit when merging, not a squash merge.
 3. **Avoid stacked PRs**: One PR may cover multiple items as long as they are small.
-4. **Never push without asking**: "Commit" does not mean push.
+4. **Never push without asking**: "Commit" does not mean push. A skill the user invoked may push.
