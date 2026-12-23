@@ -10,6 +10,8 @@
 
 1. **Code is Liability**: Keep code as simple and short as possible.
 2. **No Comments**: Only exception: a workaround or gotcha the code cannot express.
+3. **Fix the Root Cause**: Prefer the proper long-term fix over a quick patch. If only a patch is practical, say so and name the proper fix.
+4. **Know the Project Stage**: Assume production grade. Briefly check the product doc for a different stage, expected traffic, and DB size.
 
 ## Git
 
