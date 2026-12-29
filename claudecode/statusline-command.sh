@@ -95,17 +95,17 @@ if [ -n "$used_int" ]; then
   for ((i = 0; i < empty; i++)); do bar+="━"; done
   bar+="${esc}[0m${esc}[2m"
 
-  line="$line  [$bar] $(c "$ctx" "${used_int}%")"
+  line="$line  $(c '38;5;250' '[')$bar$(c '38;5;250' ']') $(c "$ctx" "${used_int}%")"
 
   if [ -n "$current_tokens" ] && [ -n "$window" ]; then
     cur_k=$(fmt_k "$current_tokens")
     win_k=$(fmt_k "$window")
-    line="$line  $(c "$ctx" "${cur_k} / ${win_k}") tokens"
+    line="$line  $(c "$ctx" "${cur_k} / ${win_k}") $(c '38;5;250' tokens)"
   fi
 fi
 
 if [ -n "$total_cost" ]; then
-  cost_str=$(awk -v c="$total_cost" 'BEGIN { printf "$%.2f", c }')
+  cost_str=$(c '38;5;250' "$(awk -v c="$total_cost" 'BEGIN { printf "$%.2f", c }')")
   if [ -n "$cached" ] && [ $((cached + uncached)) -gt 0 ]; then
     hit=$(awk -v r="$cached" -v u="$uncached" 'BEGIN { printf "%d", (r * 100 / (r + u)) + 0.5 }')
     cost_str="$cost_str (${hit}% cached, $(fmt_t "$uncached") new)"
@@ -140,4 +140,5 @@ line="${line#  }"
 line="${line# • }"
 printf "\033[2m%s\033[0m" "$head"
 [ -n "$line" ] && printf "\n\033[2m%s\033[0m" "$line"
-[ -n "$cwd" ] && printf "\n%s\033[0m" "$(c '38;5;240' "$cwd")"
+folder="${cwd##*/}"
+[ -n "$cwd" ] && printf "\n%s\033[0m" "$(c '38;5;240' "${cwd%"$folder"}")$(c '38;5;250' "$folder")"
