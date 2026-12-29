@@ -12,6 +12,9 @@ total_cost=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
 transcript=$(echo "$input" | jq -r '.transcript_path // empty')
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // empty')
 cwd=${cwd/#$HOME/'~'}
+session_id=$(echo "$input" | jq -r '.session_id // empty')
+# Undocumented: statusline input has no Remote Control field, so read Claude Code's session registry
+remote=$(jq -r --arg id "$session_id" 'select(.sessionId == $id) | .bridgeSessionId // empty' ~/.claude/sessions/*.json 2>/dev/null)
 
 if [ -f "$transcript" ]; then
   read -r cached uncached elapsed last_call ttl < <(jq -nr '
@@ -60,8 +63,10 @@ fmt_t() {
 
 c() { printf '\033[0m\033[%sm%s\033[0m\033[2m' "$1" "$2"; }
 
+[ -n "$name" ] && name="$(c '1;38;5;250' "$name")"
+[ -n "$remote" ] && name="${name:+$name }$(c '38;5;114' "󰑔")"
 line="$(c '38;5;180' "$model")"
-[ -n "$name" ] && line="$(c '1;38;5;250' "$name") • $line"
+[ -n "$name" ] && line="$name • $line"
 [ -n "$effort" ] && line="$line $(c '38;5;255' "[$effort]")"
 head="$line"
 line=""
