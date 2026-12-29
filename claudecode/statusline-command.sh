@@ -10,6 +10,8 @@ five_hour_pct=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage //
 five_hour_reset=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
 total_cost=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
 transcript=$(echo "$input" | jq -r '.transcript_path // empty')
+cwd=$(echo "$input" | jq -r '.workspace.current_dir // empty')
+cwd=${cwd/#$HOME/'~'}
 
 if [ -f "$transcript" ]; then
   read -r cached uncached elapsed last_call ttl < <(jq -nr '
@@ -138,3 +140,4 @@ line="${line#  }"
 line="${line# • }"
 printf "\033[2m%s\033[0m" "$head"
 [ -n "$line" ] && printf "\n\033[2m%s\033[0m" "$line"
+[ -n "$cwd" ] && printf "\n%s\033[0m" "$(c '38;5;240' "$cwd")"
